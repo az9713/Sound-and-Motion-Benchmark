@@ -120,7 +120,7 @@ $hits = ($score.results | Measure-Object hits -Sum).Sum
 $report | Out-File -LiteralPath "$run/scores.json" -Encoding utf8 -NoClobber
 ```
 
-The output file is written once. If you run the audit again, the command preserves the existing file. The total gives each item equal weight. The mean gives each film equal weight, so the one-question maze counts as much as the twelve-note piano. Unknown earns zero. Keep `scores.json` private because it contains the correct labels. Share aggregate scores only after reviewing the evidence.
+The output file is written once. If you run the audit again, the command preserves the existing file. The total gives each item equal weight. The mean gives each film equal weight, so the one-question maze counts as much as the twelve-note piano. Unknown earns zero. Keep `scores.json` private because it contains the correct labels. Review the evidence before sharing scores. The public Phase 1 report is a separate, sanitized selection. Keep original logs, secrets, receipts, private paths and identifiers out of any release.
 
 ## If a run stops
 
@@ -131,7 +131,7 @@ The output file is written once. If you run the audit again, the command preserv
 
 ## Limits and reproducibility
 
-The offline checks use mocked responses. The paid API path has not been independently validated for this release. Logs are not signed by the provider. The workflow assumes a trusted operator, builder and service.
+The offline checks use mocked responses. The [Phase 1 report](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html) covers one completed live batch, including a duplicated practice film and a flawed scoring item. The local audit reproduced the scores. No external replication is claimed. Logs are not signed by the provider. The workflow assumes a trusted operator, builder and service.
 
 Public and private batches share mechanisms, some timings and four field recordings. A new permutation cannot guarantee unfamiliar material. To test whether sound changes an answer, compare independently randomized muted, audio-only, synchronized and mismatched conditions. Report timing uncertainty and review the model’s reasoning against the recording.
 

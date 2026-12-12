@@ -14,5 +14,9 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
 td,th{border-bottom:1px solid var(--line);padding:9px 6px}
 th{color:var(--muted);font-weight:500}
 td.hit{color:var(--green)}td.miss{color:var(--gold)}
+.result-link{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;border:1px solid #465451;background:#162322;padding:13px 18px;margin-bottom:24px;border-radius:7px;text-decoration:none;color:#d6e0dc;font-size:15px}
+.result-link b{color:var(--green);margin-right:12px}
+.result-link strong{font-size:14px;font-weight:500;color:var(--gold)}
+@media(max-width:650px){header{flex-wrap:wrap}header div:last-child{display:flex;justify-content:space-between;flex:1;min-width:225px}header div:last-child a{margin:0;font-size:14px}.result-link b{display:block}.result-link{font-size:14px;padding:12px 14px;margin-bottom:15px}}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:750px){.intro p{max-width:none}.intro{padding:19px 0}#try{padding:13px}.buttons>*{flex:auto;text-align:center}footer nav{margin-top:10px}.bar a{display:none}}

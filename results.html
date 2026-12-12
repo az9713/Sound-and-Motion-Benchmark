@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GPT-6.3 Astra matched 49 of 50 labels in one eight-film run. Hear the early clicks, examine the flawed test item and review every answer.">
+<title>49 out of 50 · Phase 1 results · Sound &amp; Motion</title>
+<link rel="stylesheet" href="phase1/report.css">
+</head>
+<body>
+<main>
+<header><a class="brand" href="index.html">← Sound &amp; Motion</a>
+<nav><a href="#replay">Replay</a><a href="#answers">50 answers</a><a href="#limits">Limits</a><a href="method.html">Method</a></nav></header>
+<div class="intro">
+<div class="eyebrow">Phase 01 &nbsp; / &nbsp; GPT-6.3 Astra &nbsp; / &nbsp; December 2026</div>
+<h1>Astra got <em>49 of 50</em> right.</h1>
+<p class="lede">It caught a wrong piano note and tracked three identical cans through a shuffle. It missed three early clicks in Newton’s cradle. When we checked the clip, we also found a mistake of our own.</p>
+</div>
+<div class="stats">
+<div><strong>98%</strong>49 of 50 labels</div><div><strong>98.75%</strong>Mean across films</div><div><strong>7 of 8</strong>Perfect films</div><div><strong>38</strong>Video reader calls</div>
+</div>
+<section id="replay">
+<div class="eyebrow">Film 04 &nbsp; / &nbsp; Exhibit 06 &nbsp; / &nbsp; 20–24 seconds</div>
+<h2>The clicks came <em>380 ms early</em></h2>
+<div class="split">
+<div>
+<video id="movie" src="phase1/cradle.mp4" poster="phase1/cradle.jpg" playsinline controls preload="metadata" aria-label="Four seconds from the evaluated Newton’s cradle exhibit, with three early impacts. Timing transcript in the adjacent table."></video>
+<div class="controls">
+<button class="primary" id="slow">Replay at ¼ speed</button><button id="normal">Replay at 1×</button>
+<output id="time" aria-label="Film time">20.00 s</output></div>
+<div class="scope">
+<div class="legend"><span>● Sound onset</span><span>│ Visual transfer</span></div>
+<canvas id="wave" width="1280" height="180" aria-label="Decoded audio waveform with three peaks before four visual transfers"></canvas>
+<div class="ticks"><span>20 s</span><span>21</span><span>22</span><span>23</span><span>24 s</span></div>
+</div>
+<p class="fine">The player starts at zero. The waveform and table use time in the full film. Select a time to pause at that event. Visual transfers may fall between frames.</p>
+</div>
+<div>
+<div class="eyebrow">Astra’s answer &nbsp; / &nbsp; consistent</div>
+<blockquote id="quote">“Collision clicks around 20.9, 21.9 and 22.9 s accompany the transfers.”</blockquote>
+<p>The recorded clicks lined up with the ball’s approach. Astra’s estimates instead landed close to the visible transfers.</p>
+<table class="timing">
+<thead><tr><th>Click</th><th>Transfer</th><th>Sound lead</th></tr></thead>
+<tbody>
+<tr><td><button data-t="20.47">20.47 s</button></td><td><button data-t="20.85">20.85 s</button></td><td>380 ms</td></tr>
+<tr><td><button data-t="21.47">21.47 s</button></td><td><button data-t="21.85">21.85 s</button></td><td>380 ms</td></tr>
+<tr><td><button data-t="22.47">22.47 s</button></td><td><button data-t="22.85">22.85 s</button></td><td>380 ms</td></tr>
+<tr><td>No click</td><td><button data-t="23.85">23.85 s</button></td><td>Unscored</td></tr>
+</tbody></table>
+<p><b>Our error.</b> We animated four transfers but scheduled only three sounds. The key allowed a single label, <b>premature sound</b>. That describes the first three events and misses the silent fourth. We kept the original grade and flagged this item.</p>
+</div>
+</div>
+<details><summary>How we checked the timing</summary>
+<p>We decoded the submitted MP4 and checked the two audio buffers returned by the API that cover the full exhibit. In each signal we marked the first sample above 15% of the absolute peak, grouping nearby samples into attacks separated by more than 100 ms. All three measurements agreed at the displayed precision. The waveform shows peak amplitude per 5 ms of the submitted film. The replay is a four-second re-encode, also checked against those onsets.</p>
+<p>The visual times come from the animation’s continuous motion, where the motion transfers to the opposite end ball every second starting at 20.85 s. The 30 fps frames bracket those instants. During a second look at 20–28 s, the video reader returned frames at 5 fps. A separate 23.5–24.1 s read covered the last transfer. A timing mistake in the answer does not tell us why it happened.</p>
+</details>
+</section>
+<section id="answers">
+<div class="eyebrow">Evidence &nbsp; / &nbsp; All eight requests</div>
+<h2>Check each decision</h2>
+<p>Choose a film to compare the submitted labels with the key fixed before scoring. Expand any row for Astra’s original explanation and the builder’s note. <b>Only the label counted.</b> The practice player uses different variants for seven of the eight films.</p>
+<div id="films" aria-label="Film scores"></div>
+<div class="panel">
+<div class="heading"><h3 id="filmName"></h3><a id="practice" href="index.html">Try practice film ↗</a></div>
+<p id="task"></p><p class="fine" id="reads"></p>
+<div class="columns"><span>Item</span><span>Astra</span><span>Key</span><span>Result</span></div>
+<div id="decisions"></div>
+<div class="controls"><button id="expand">Expand all explanations</button><button id="download">Download results JSON</button></div>
+</div>
+<noscript>Enable JavaScript for the evidence explorer. The summary, timing table, replay and limitations remain available. <a href="phase1/data.js">View the public data</a>.</noscript>
+</section>
+<section>
+<div class="eyebrow">Three checks beyond the score</div>
+<h2>What the labels leave out</h2>
+<div class="cases">
+<article><small>03 &nbsp; / &nbsp; Phantom Pianist</small><h3>A wrong note</h3>
+<p>Key five showed A4. The attack was near 659 Hz, roughly E5, instead of 440 Hz. Astra named both pitches. It also caught one early, one late and one silent keystroke.</p><a href="#film-3">See the 12 decisions →</a></article>
+<article><small>05 &nbsp; / &nbsp; Acoustic Maze</small><h3>Right route, late estimate</h3>
+<p>Astra correctly combined brass, then wood, with a left exit. It placed the knock around 4.6 s. The cue starts at 4.0 s. A correct route earned full credit despite the 0.6 s discrepancy.</p><a href="#film-5">Read the answer →</a></article>
+<article><small>08 &nbsp; / &nbsp; Blind comparison</small><h3>A repeated film</h3>
+<p>The randomized A/B order matched the public demo. The two MP4s were byte-for-byte identical. All four labels were right, but those four decisions do not test a new variant.</p><a href="#film-8">Inspect the four pairs →</a></article>
+</div>
+</section>
+<section id="limits">
+<div class="eyebrow">Interpretation &nbsp; / &nbsp; One batch</div>
+<h2>How far does 98% travel?</h2>
+<div class="split">
+<div><p>Eight fresh API requests each received one anonymous clip and a constrained list of labels. The only model tool offered was <a href="https://developers.openai.com/api/docs/guides/tools-video-understanding">server-side video reading</a>. Every request received frames and sound. The logs show 21 combined reads, 16 audio-only reads and one frames-only read. Repeated reads are part of the same trial.</p>
+<p>The results show access to both channels. We ran no muted or audio-only control trials, so we cannot isolate the contribution of sound. Some defects can be seen without listening. Decisions within a film share context, and some are linked by elimination. These 50 labels are not 50 independent experiments.</p></div>
+<div>
+<table><thead><tr><th>Analysis</th><th>Correct</th></tr></thead><tbody>
+<tr><td>Original scoring rule</td><td><b>49/50</b></td></tr>
+<tr><td>Without the duplicate film</td><td>45/46</td></tr>
+<tr><td>Without the flawed cradle item</td><td>49/49</td></tr>
+</tbody></table>
+<p class="fine">The two exclusions are separate, post hoc checks. Neither replaces the original score. The 98.75% film average gives the one-choice maze the same weight as the twelve-note piano.</p>
+<p><b>Next experiment.</b> Keep the same motion, give each transfer a click and vary only the offset. Ask for visual and acoustic times separately before asking whether the two agree.</p></div>
+</div>
+<details><summary>Verification, disclosure and reuse</summary>
+<p>We checked the pre-run commitment and prediction digest against independently saved values. Replaying the offline audit reproduced the score from the archived requests and responses. The operator logs have no provider signature. This is an independent project, with no external replication or claim of OpenAI endorsement.</p>
+<p>The download contains the 50 final labels, reference labels, written evidence, builder notes, read windows and timing data. No request IDs, credentials, original logs, private test bundle or generator seed are included. The public data let readers recompute the score. They cannot authenticate the private API exchange. Treat the disclosed items as examples in future work.</p>
+<p>Six films used animated scenes. Films 6 and 8 reused the same four field recordings. See <a href="method.html#credits">source credits and licenses</a>, the <a href="https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding/blob/main/EVALUATION.md">evaluation procedure</a> and the <a href="phase1/data.js">published data</a>.</p>
+</details>
+</section>
+<footer><a href="index.html">Try the films</a><a href="method.html">Method &amp; credits</a><a href="https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding">GitHub</a></footer>
+</main>
+<script src="phase1/data.js"></script><script src="phase1/report.js"></script>
+</body></html>

@@ -7,8 +7,9 @@
 @media(max-width:580px){.brand{font-size:10px;gap:7px}header a{font-size:12px}.intro{padding:20px 0}.track{font-size:14px}#list{display:block}.bar a{display:none}.bar{padding:6px 4px}.bar button,.bar select{padding:5px 7px}.topic p{font-size:15px}.line{flex-wrap:wrap}.wave{display:none}.item{gap:7px}.item select{font-size:14px}.intro p{font-size:14px}.layout{gap:0}}
 </style><link rel="stylesheet" href="guide.css">
 <main>
-<header><div class="mono brand"><div class="wave" aria-hidden="true"></div>ASTRA 6.3 &nbsp; / &nbsp; PERCEPTION LAB</div><div><a href="#series">Films</a><a href="method.html">Method &amp; credits</a></div></header>
+<header><div class="mono brand"><div class="wave" aria-hidden="true"></div>ASTRA 6.3 &nbsp; / &nbsp; PERCEPTION LAB</div><div><a href="results.html">Results</a><a href="#series">Films</a><a href="method.html">Method &amp; credits</a></div></header>
 <div class="intro"><h1>Sound <i>&amp;</i> Motion</h1><p>Can you hear what moved? Try a film yourself, then give GPT-6.3 Astra the same clip and compare answers.</p></div>
+<a class="result-link" href="results.html"><span><b>Phase 1 · 49/50</b> Hear the early clicks Astra missed and see where our test went wrong.</span><strong>Read the report →</strong></a>
 <div class="layout">
 <section><video controls playsinline preload="metadata" id="film" aria-label="Selected challenge"></video>
 <div class="bar"><button id="back" title="Back one frame">−1 frame</button><button id="ahead">+1 frame</button><select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><small id="stamp"></small><button id="reference" hidden>Play reference</button><a id="download" download>Save MP4</a></div>
@@ -25,7 +26,7 @@
 <p class="feedback" id="status" aria-live="polite"></p><div id="items"></div></div>
 <div class="line"><button id="next">Next experiment</button><a id="midi" href="show/performance.mid" download hidden>Original MIDI</a><button id="export">Save your results</button></div>
 </section>
-<aside id="series"><div class="line sidehead"><small>Film index</small><small id="progress"></small></div><nav id="list"></nav><div id="meter"></div><div class="note"><small>Listening notes</small><p id="note"></p><small>Public edition</small><p>This player contains its answer keys. Independent model evaluation uses a separately randomized set.</p><a href="method.html">Read the protocol</a><p>Explore the <a href="studio/render.html">3D scene viewer</a> or try <a href="silent-cinema.html">silent cinema and Foley</a>.</p></div></aside>
+<aside id="series"><div class="line sidehead"><small>Film index</small><small id="progress"></small></div><nav id="list"></nav><div id="meter"></div><div class="note"><small>Listening notes</small><p id="note"></p><small>Public edition</small><p>This player contains its answer keys. Seven of the eight Phase 1 films differ from these practice clips. Film 8 is identical.</p><a href="method.html">Read the protocol</a><p>Explore the <a href="studio/render.html">3D scene viewer</a> or try <a href="silent-cinema.html">silent cinema and Foley</a>.</p></div></aside>
 </div><footer><span>Astra 6.3 &nbsp; / &nbsp; Independent audiovisual experiments</span><nav><a href="silent-cinema.html">Silent cinema</a><a href="studio/render.html">3D viewer</a><a href="method.html#credits">Credits</a><a href="https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding">GitHub</a></nav></footer>
 </main>
 <script src="show/data.js"></script><script src="player.js"></script><script src="onboard.js"></script><script>startPlayer()</script></html>

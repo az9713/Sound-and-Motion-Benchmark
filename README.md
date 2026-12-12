@@ -2,11 +2,32 @@
 
 **Can you tell which container holds the coins after six swaps?** The sound tells you what is inside. The motion tells you where it went. Try it yourself, then give GPT-6.3 Astra the same film.
 
-[**Play the shell game**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2) · [Run all eight automatically](#run-all-eight-tests-automatically) · [All eight experiments](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) · [3D scene viewer](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/studio/render.html) · [Silent cinema](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/silent-cinema.html) · [Method and credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html)
+[**Phase 1 results · 49/50**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html) · [Play the shell game](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2) · [Run all eight automatically](#run-all-eight-tests-automatically) · [All eight experiments](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) · [3D scene viewer](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/studio/render.html) · [Silent cinema](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/silent-cinema.html) · [Method and credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html)
 
 [![Three identical brass-trimmed containers crossing paths on a teal table](show/02.jpg)](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2)
 
-This independent lab explores the [native audio and video capabilities described by OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/). Eight films ask for **50 scored observations**. Six use original 3D animation and synthesized sounds. Two use real field recordings. No model results are claimed.
+This independent lab explores the [native audio and video capabilities described by OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/). Eight films ask for **50 scored observations**. Six use original 3D animation and synthesized sounds. Two use real field recordings.
+
+## Phase 1 results
+
+**GPT-6.3 Astra matched 49 of 50 labels (98%) in one sealed batch.** It got seven films entirely right. Giving each film equal weight yields 98.75%. The model received audio and frames on all eight requests. Its 38 video reads included 21 combined, 16 audio-only and one frames-only read.
+
+[**Replay the missed clicks at quarter speed**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html#replay) · [Inspect all 50 labels and explanations](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html#answers) · [Public data](phase1/data.js)
+
+| Film | Correct | What the score misses |
+| --- | ---: | --- |
+| Musical Marble Machine | 9/9 | The model caught 325 ms timing shifts here but missed a larger shift in the cradle. |
+| Virtual Shell Game | 3/3 | Five swaps in this variant included two pairs that canceled out. |
+| Phantom Pianist | 12/12 | The model correctly named E5 when the visible key was A4. |
+| Impossible Physics Museum | 9/10 | The model called three early clicks synchronized. We also left a fourth transfer silent. |
+| Acoustic Maze | 1/1 | Route correct, second knock reported about 0.6 s late. |
+| Audiovisual Jigsaw | 4/4 | The four source identities are distinct. Timing precision earns no extra points. |
+| Animation Quality Inspector | 7/7 | Several defects are visible even without sound. |
+| Blind Audiovisual Turing Test | 4/4 | Randomization reproduced the public A/B order and the identical MP4. |
+
+**The miss and the test defect.** In Newton’s cradle, three audible clicks led the visual transfers by 380 ms. We verified their timing in the submitted MP4 and both returned audio buffers covering the sequence. The key marked only the early sound. It did not account for our missing fourth click. We retained the precommitted score. Separately, excluding the duplicate film gives 45/46 and excluding the flawed cradle item gives 49/49. Both are post hoc checks.
+
+**Scope.** Only the final labels were graded. We did not run muted or audio-only controls. The questions share context, and one batch cannot establish general audiovisual accuracy. Seven evaluation clips differ from the practice player. The published evidence includes the scored answers, per-item explanations, read windows and a short replay excerpt. The sealed archive, private logs and identifying metadata stay offline.
 
 ## Try it in two minutes
 
@@ -33,7 +54,7 @@ You can play and score yourself without an account. The website makes no model c
 python -I evaluate.py transfer.zip --live-paid
 ```
 
-Never paste a key into this website, a prompt, a command line or a GitHub issue. Keep the whole batch, receipts and scores private. If a request fails, [preserve the partial run](EVALUATION.md#if-a-run-stops) before doing anything else.
+Never paste a key into this website, a prompt, a command line or a GitHub issue. Keep your batch, full receipts and unredacted scores private. If a request fails, [preserve the partial run](EVALUATION.md#if-a-run-stops) before doing anything else.
 
 ## Choose a challenge
 
