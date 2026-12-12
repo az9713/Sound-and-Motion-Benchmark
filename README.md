@@ -2,7 +2,7 @@
 
 **Can you tell which container holds the coins after six swaps?** The sound tells you what is inside. The motion tells you where it went. Try it yourself, then give GPT-6.3 Astra the same film.
 
-[**Play the shell game**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2) · [All eight experiments](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) · [3D scene viewer](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/studio/render.html) · [Silent cinema](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/silent-cinema.html) · [Method and credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html)
+[**Play the shell game**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2) · [Run all eight automatically](#run-all-eight-tests-automatically) · [All eight experiments](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) · [3D scene viewer](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/studio/render.html) · [Silent cinema](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/silent-cinema.html) · [Method and credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html)
 
 [![Three identical brass-trimmed containers crossing paths on a teal table](show/02.jpg)](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2)
 
@@ -17,6 +17,23 @@ This independent lab explores the [native audio and video capabilities described
 5. Read the model’s evidence. Did it identify the sounds correctly but lose track of a crossing? If the model reports no audio access, check the client before scoring the run.
 
 You can play and score yourself without an account. The website makes no model calls, collects no answers and requires no API key. Attaching a clip to a separate AI service sends it to that service. The player keeps state only until refresh. **Save your results** exports your selected labels, scores and any imported model labels without the pasted free text.
+
+## Run all eight tests automatically
+
+**One command submits all eight films to GPT-6.3 Astra**, one at a time in separate API requests. You do not need eight chats or any manual uploads. Scoring runs separately after you save the predictions, so the model never receives the answer key.
+
+1. **Prepare a fresh batch.** Follow the [Windows setup and batch instructions](EVALUATION.md#1-prepare-a-private-checkout). The repository includes public practice films. The build creates a new private `Evaluator.zip` for each run. Already have a kit from a trusted operator? [Start with the receiver](EVALUATION.md#3-check-the-receiver-offline).
+2. **Check the kit for free.** From the extracted receiver directory, run `python -I evaluate.py transfer.zip`. Look for `Verified 8 anonymous films` and compare the printed manifest digest with the one supplied by the builder. This step makes no API requests.
+3. **Run the paid batch.** Use the [masked key prompt and paid command](EVALUATION.md#4-run-all-eight-tests) or, if your process already has `OPENAI_API_KEY`, use the command below. The public script reads the process environment. It does not load a `.env` file.
+4. **Audit and score.** Preserve the receipt folder and printed digest. [Run the offline audit](EVALUATION.md#5-audit-and-score-offline) to get each film’s score, the total correct out of 50 and the number of perfect films.
+
+**Paid command** · This uploads the films to OpenAI and starts billing immediately. [API charges](https://developers.openai.com/api/docs/models/gpt-6.3-astra) are separate from ChatGPT subscriptions. The runner has no dollar cap.
+
+```powershell
+python -I evaluate.py transfer.zip --live-paid
+```
+
+Never paste a key into this website, a prompt, a command line or a GitHub issue. Keep the whole batch, receipts and scores private. If a request fails, [preserve the partial run](EVALUATION.md#if-a-run-stops) before doing anything else.
 
 ## Choose a challenge
 
