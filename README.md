@@ -2,21 +2,27 @@
 
 **Can you tell which container holds the coins after six swaps?** The sound tells you what is inside. The motion tells you where it went. Try it yourself, then give GPT-6.3 Astra the same film.
 
-[**Phase 2 · Compare three conditions**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html) · [**Phase 1 · Original 49/50**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html) · [Play the shell game](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2) · [Run all eight automatically](#run-all-eight-tests-automatically) · [All eight experiments](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) · [3D scene viewer](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/studio/render.html) · [Silent cinema](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/silent-cinema.html) · [Method and credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html)
+[**Phase 3 · 105/120**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html) · [**Phase 2 · Compare three conditions**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html) · [**Phase 1 · Original 49/50**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html) · [Play the shell game](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2) · [Run all eight automatically](#run-all-eight-tests-automatically) · [All eight experiments](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) · [3D scene viewer](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/studio/render.html) · [Silent cinema](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/silent-cinema.html) · [Method and credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html)
 
 [![Three identical brass-trimmed containers crossing paths on a teal table](show/02.jpg)](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2)
 
 This independent lab explores the [native audio and video capabilities described by OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/). Eight films ask for **50 scored observations**. Six use original 3D animation and synthesized sounds. Two use real field recordings.
 
-## Phase 3 timing challenge
+## Phase 3 results
 
-[**Play three practice pairs**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html) · [Read the protocol](phase3/PROTOCOL.md) · [Generate a fresh timing experiment](phase3/lab/README.md)
+**GPT-6.3 Astra picked the synchronized take on 105/120 pairs (87.5%).** At 50 ms it got 9/12, exactly the preregistered 75% criterion. The first qualifying level was the smallest one tested. We cannot locate the threshold more precisely.
 
-**Original pilot incomplete.** Two requests returned ten choices. Request three reached the 6,000-token limit without a final answer. [See the interruption record](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html#pilot). The pilot provides no threshold estimate. We registered a [replacement batch](phase3/REPLACEMENT.md) with a higher output limit on all 24 requests.
+[**Explore all ten offsets**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html) · [Try three practice pairs](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html#practice) · [Aggregate data](phase3/results.json) · [Replacement protocol](phase3/REPLACEMENT.md) · [Experiment code](phase3/lab/README.md)
 
-Watch a red ball hit a gold stop. Each pair has one synchronized click and one early or late click. Which take is on time?
+| Click offset in ms | 50 | 100 | 150 | 200 | 250 | 300 | 350 | 400 | 450 | 500 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Correct out of 12 | 9 | 10 | 11 | 11 | 11 | 10 | 11 | 11 | 11 | 10 |
 
-The private test contains 120 choices across 24 requests, from 50 to 500 ms in 50 ms steps. Each picture sequence appears with two soundtracks that reverse every correct answer. Each soundtrack also appears with two pictures that reverse every answer. We will report the raw scores and the first 75% crossing on a fitted, nondecreasing curve. The six matched blocks share media. The public examples are separate from the scored run.
+Astra got 50/60 when the displaced click came early and 55/60 when it came late. It chose A on 61/120 pairs. All 24 requests returned frames and audio, with 1,641 media reads. Seventeen films were perfect and one scored zero. The 120 answers share six matched blocks and 30 timing schedules.
+
+**Limits.** Four responses used extra nesting for times. The scorer retained the choices but excluded those 20 pairs from timing statistics. In every remaining pair the chosen take’s reported contact and click times were identical, even on 13 misses. The small median error therefore gives little independent evidence about perception. [Inspect the audit](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html#results).
+
+**Original pilot.** We stopped when request three hit 6,000 output tokens without returning choices. We excluded the entire pilot before scoring. We then [registered the replacement](https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding/commit/2e3e971) and ran a fresh 24-film schedule with a 24,000-token limit per request. The model, prompt, stimulus design and scoring rule stayed fixed. Eight requests exceeded the earlier limit.
 
 ## Phase 2 results
 

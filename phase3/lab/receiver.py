@@ -11,7 +11,7 @@ def require(ok,why):
     if not ok:raise ValueError(why)
 def sha(b):return hashlib.sha256(b).hexdigest()
 def packet(fid):
-    return dict(model='gpt-6.3-astra',store=False,max_output_tokens=6000,
+    return dict(model='gpt-6.3-astra',store=False,max_output_tokens=24000,
         tools=[dict(type='video_read',execution='server')],
         input=[dict(role='user',content=[dict(type='input_video_reference',execution='server',file_id=fid),dict(type='input_text',text=PROMPT)])])
 def validate(z):

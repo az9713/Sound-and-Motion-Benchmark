@@ -1,6 +1,6 @@
 """Check the public practice player on disk or on Pages. No API key needed."""
 from pathlib import Path
-import sys
+import sys, json
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
@@ -17,6 +17,16 @@ with sync_playwright() as pw:
         page.wait_for_function('document.querySelector("video").readyState>0')
         assert page.locator('video').evaluate('v=>v.duration') == 12
         assert page.locator('#plot').is_hidden()
+        assert '105' in page.locator('#results h1').inner_text()
+        assert page.locator('.curve tbody tr').count() == 10
+        assert page.locator('.curve circle').count() == 10
+        with page.expect_download() as result:
+            page.locator('#results a[download]').click()
+        report = json.loads(result.value.path().read_bytes())
+        assert report == json.loads((root/'phase3/results.json').read_bytes())
+        assert sum(x['hits'] for x in report['bins']) == 105
+        assert report['bins'][0]['fitted'] == .75
+        page.locator('a[href="#practice"]').first.click()
         for i,(key,delay) in enumerate(zip('ABA',['300 ms early','100 ms late','450 ms late'])):
             page.click('#play')
             page.wait_for_function('t=>document.querySelector("video").currentTime>t+0.06',arg=i*4)

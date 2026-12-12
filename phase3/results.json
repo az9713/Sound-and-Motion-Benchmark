@@ -1,0 +1,131 @@
+{
+  "correct": 105,
+  "threshold75": "At or below 50 ms on this grid",
+  "selected_A": 61,
+  "correct_by_block": [
+    20,
+    18,
+    16,
+    17,
+    20,
+    14
+  ],
+  "read_count": 1641,
+  "contact": {
+    "count": 200,
+    "median_abs_ms": 0.3333,
+    "median_signed_ms": 0.0
+  },
+  "click": {
+    "count": 200,
+    "median_abs_ms": 0.3333,
+    "median_signed_ms": 0.0
+  },
+  "timing_disagreements": 0,
+  "bins": [
+    {
+      "ms": 50,
+      "hits": 9,
+      "early": 4,
+      "late": 5,
+      "fitted": 0.75
+    },
+    {
+      "ms": 100,
+      "hits": 10,
+      "early": 5,
+      "late": 5,
+      "fitted": 0.8333333333333334
+    },
+    {
+      "ms": 150,
+      "hits": 11,
+      "early": 5,
+      "late": 6,
+      "fitted": 0.8958333333333333
+    },
+    {
+      "ms": 200,
+      "hits": 11,
+      "early": 6,
+      "late": 5,
+      "fitted": 0.8958333333333333
+    },
+    {
+      "ms": 250,
+      "hits": 11,
+      "early": 5,
+      "late": 6,
+      "fitted": 0.8958333333333333
+    },
+    {
+      "ms": 300,
+      "hits": 10,
+      "early": 4,
+      "late": 6,
+      "fitted": 0.8958333333333333
+    },
+    {
+      "ms": 350,
+      "hits": 11,
+      "early": 5,
+      "late": 6,
+      "fitted": 0.8958333333333333
+    },
+    {
+      "ms": 400,
+      "hits": 11,
+      "early": 5,
+      "late": 6,
+      "fitted": 0.8958333333333333
+    },
+    {
+      "ms": 450,
+      "hits": 11,
+      "early": 6,
+      "late": 5,
+      "fitted": 0.8958333333333333
+    },
+    {
+      "ms": 500,
+      "hits": 10,
+      "early": 5,
+      "late": 5,
+      "fitted": 0.8958333333333333
+    }
+  ],
+  "missing_channels": 0,
+  "reads_by_type": {
+    "both": 50,
+    "sound": 1564,
+    "picture": 27
+  },
+  "attempts": 24,
+  "early": 50,
+  "late": 55,
+  "comparable_times": 100,
+  "ties": 0,
+  "correct_when_A": 53,
+  "correct_when_B": 52,
+  "scope": "Replacement batch only. Original pilot excluded in full. Early and late refer to the displaced click. Units are milliseconds.",
+  "post_hoc": {
+    "perfect_films": 17,
+    "zero_hit_films": 1,
+    "matched_times_for_selected_take": 100,
+    "pairs_with_timing_format_excluded": 20,
+    "contact_errors_over_50ms": 20,
+    "click_errors_over_50ms": 45,
+    "onsets_in_returned_audio": 238,
+    "clip_count_over_pilot_output_limit": 8,
+    "choice_changes_with_sound_replaced_out_of_60": 47,
+    "choice_changes_with_picture_replaced_out_of_60": 45,
+    "first_qualifying_bin_ms_omitting_blocks_1_through_6": [
+      100,
+      50,
+      50,
+      50,
+      50,
+      50
+    ]
+  }
+}
