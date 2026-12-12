@@ -1,6 +1,6 @@
 # Automatic evaluation of all eight films
 
-[Try the free player](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) or use this guide to test GPT-6.3 Astra through the API. One batch contains eight independent film requests and 50 scored decisions. The builder keeps the answer key, the receiver submits the films, and the builder audits the saved predictions offline. One person can perform both roles.
+[Try the free player](https://az9713.github.io/Sound-and-Motion-Benchmark/) or use this guide to test GPT-6.3 Astra through the API. One batch contains eight independent film requests and 50 scored decisions. The builder keeps the answer key, the receiver submits the films, and the builder audits the saved predictions offline. One person can perform both roles.
 
 | What you have | Where to start |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 **Only step 4 submits films to the API.** Preparing a batch downloads dependencies and source recordings. No evaluation credentials are needed for those downloads. Use PowerShell 7.1 or later on Windows for the examples. Stop if a command fails.
 
-The commands here cover the eight-film Phase 1 design. [Phase 2](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html) was a separately sealed 24-request comparison with forced guesses and verified channel masking. Its [replay and correction](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html#replay) document a missing metronome tick that affects both phases. Public results preserve the original scores.
+The commands here cover the eight-film Phase 1 design. [Phase 2](https://az9713.github.io/Sound-and-Motion-Benchmark/phase2.html) was a separately sealed 24-request comparison with forced guesses and verified channel masking. Its [replay and correction](https://az9713.github.io/Sound-and-Motion-Benchmark/phase2.html#replay) document a missing metronome tick that affects both phases. Public results preserve the original scores.
 
 ## 1. Prepare a private checkout
 
@@ -26,7 +26,7 @@ Get-Command ffmpeg, ffprobe
 Get-ChildItem source/*.webm
 ```
 
-Check that `0.webm` through `3.webm` are present and nonempty. If the source host rate-limits downloads, wait and rerun the downloader. Review the [field recording credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html#credits) before reuse. Keep this terminal open for step 2. If you reopen it, define `$python` again.
+Check that `0.webm` through `3.webm` are present and nonempty. If the source host rate-limits downloads, wait and rerun the downloader. Review the [field recording credits](https://az9713.github.io/Sound-and-Motion-Benchmark/method.html#credits) before reuse. Keep this terminal open for step 2. If you reopen it, define `$python` again.
 
 ## 2. Build and package eight tests
 
@@ -133,7 +133,7 @@ The output file is written once. If you run the audit again, the command preserv
 
 ## Limits and reproducibility
 
-The offline checks use mocked responses. The [Phase 1 report](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html) covers one completed live batch, including a duplicated practice film and a flawed scoring item. The local audit reproduced the scores. No external replication is claimed. Logs are not signed by the provider. The workflow assumes a trusted operator, builder and service.
+The offline checks use mocked responses. The [Phase 1 report](https://az9713.github.io/Sound-and-Motion-Benchmark/results.html) covers one completed live batch, including a duplicated practice film and a flawed scoring item. The local audit reproduced the scores. No external replication is claimed. Logs are not signed by the provider. The workflow assumes a trusted operator, builder and service.
 
 Public and private batches share mechanisms, some timings and four field recordings. A new permutation cannot guarantee unfamiliar material. To test whether sound changes an answer, compare independently randomized muted, audio-only, synchronized and mismatched conditions. Report timing uncertainty and review the model’s reasoning against the recording.
 

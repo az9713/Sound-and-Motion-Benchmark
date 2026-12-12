@@ -1,0 +1,375 @@
+{
+  "version": "0.1",
+  "status": "Retrospective pilot",
+  "system": "gpt-6.3-astra with server-side video_read",
+  "phase1": {
+    "role": "illustration",
+    "original_hits": 49,
+    "items": 50
+  },
+  "phase2": {
+    "role": "paired channel diagnostic",
+    "films": [
+      {
+        "name": "Musical Marble Machine",
+        "items": 9,
+        "AV": 8,
+        "A": 7,
+        "V": 5
+      },
+      {
+        "name": "Virtual Shell Game",
+        "items": 3,
+        "AV": 3,
+        "A": 1,
+        "V": 3
+      },
+      {
+        "name": "Phantom Pianist",
+        "items": 12,
+        "AV": 10,
+        "A": 10,
+        "V": 8
+      },
+      {
+        "name": "Impossible Physics Museum",
+        "items": 10,
+        "AV": 7,
+        "A": 7,
+        "V": 7
+      },
+      {
+        "name": "Acoustic Maze",
+        "items": 1,
+        "AV": 1,
+        "A": 0,
+        "V": 1
+      },
+      {
+        "name": "Audiovisual Jigsaw",
+        "items": 4,
+        "AV": 4,
+        "A": 1,
+        "V": 1
+      },
+      {
+        "name": "Animation Quality Inspector",
+        "items": 7,
+        "AV": 7,
+        "A": 2,
+        "V": 4
+      },
+      {
+        "name": "Blind Audiovisual Turing Test",
+        "items": 4,
+        "AV": 3,
+        "A": 2,
+        "V": 2
+      }
+    ],
+    "patterns_AV_A_V": {
+      "000": 2,
+      "001": 0,
+      "010": 2,
+      "011": 3,
+      "100": 7,
+      "101": 11,
+      "110": 8,
+      "111": 17
+    }
+  },
+  "phase3": {
+    "role": "primary timing task",
+    "quartets": [
+      {
+        "block": 1,
+        "ms": 50,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 1,
+        "ms": 100,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 1,
+        "ms": 200,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 1,
+        "ms": 350,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 1,
+        "ms": 500,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 2,
+        "ms": 100,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 2,
+        "ms": 200,
+        "hits": 3,
+        "early": 2,
+        "late": 1
+      },
+      {
+        "block": 2,
+        "ms": 250,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 2,
+        "ms": 300,
+        "hits": 3,
+        "early": 1,
+        "late": 2
+      },
+      {
+        "block": 2,
+        "ms": 450,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 3,
+        "ms": 50,
+        "hits": 2,
+        "early": 0,
+        "late": 2
+      },
+      {
+        "block": 3,
+        "ms": 150,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 3,
+        "ms": 350,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 3,
+        "ms": 400,
+        "hits": 3,
+        "early": 1,
+        "late": 2
+      },
+      {
+        "block": 3,
+        "ms": 500,
+        "hits": 3,
+        "early": 2,
+        "late": 1
+      },
+      {
+        "block": 4,
+        "ms": 200,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 4,
+        "ms": 300,
+        "hits": 3,
+        "early": 1,
+        "late": 2
+      },
+      {
+        "block": 4,
+        "ms": 400,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 4,
+        "ms": 450,
+        "hits": 3,
+        "early": 2,
+        "late": 1
+      },
+      {
+        "block": 4,
+        "ms": 500,
+        "hits": 3,
+        "early": 1,
+        "late": 2
+      },
+      {
+        "block": 5,
+        "ms": 150,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 5,
+        "ms": 250,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 5,
+        "ms": 300,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 5,
+        "ms": 400,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 5,
+        "ms": 450,
+        "hits": 4,
+        "early": 2,
+        "late": 2
+      },
+      {
+        "block": 6,
+        "ms": 50,
+        "hits": 3,
+        "early": 2,
+        "late": 1
+      },
+      {
+        "block": 6,
+        "ms": 100,
+        "hits": 2,
+        "early": 1,
+        "late": 1
+      },
+      {
+        "block": 6,
+        "ms": 150,
+        "hits": 3,
+        "early": 1,
+        "late": 2
+      },
+      {
+        "block": 6,
+        "ms": 250,
+        "hits": 3,
+        "early": 1,
+        "late": 2
+      },
+      {
+        "block": 6,
+        "ms": 350,
+        "hits": 3,
+        "early": 1,
+        "late": 2
+      }
+    ],
+    "official_bins": [
+      {
+        "ms": 50,
+        "hits": 9,
+        "early": 4,
+        "late": 5,
+        "fitted": 0.75
+      },
+      {
+        "ms": 100,
+        "hits": 10,
+        "early": 5,
+        "late": 5,
+        "fitted": 0.8333333333333334
+      },
+      {
+        "ms": 150,
+        "hits": 11,
+        "early": 5,
+        "late": 6,
+        "fitted": 0.8958333333333333
+      },
+      {
+        "ms": 200,
+        "hits": 11,
+        "early": 6,
+        "late": 5,
+        "fitted": 0.8958333333333333
+      },
+      {
+        "ms": 250,
+        "hits": 11,
+        "early": 5,
+        "late": 6,
+        "fitted": 0.8958333333333333
+      },
+      {
+        "ms": 300,
+        "hits": 10,
+        "early": 4,
+        "late": 6,
+        "fitted": 0.8958333333333333
+      },
+      {
+        "ms": 350,
+        "hits": 11,
+        "early": 5,
+        "late": 6,
+        "fitted": 0.8958333333333333
+      },
+      {
+        "ms": 400,
+        "hits": 11,
+        "early": 5,
+        "late": 6,
+        "fitted": 0.8958333333333333
+      },
+      {
+        "ms": 450,
+        "hits": 11,
+        "early": 6,
+        "late": 5,
+        "fitted": 0.8958333333333333
+      },
+      {
+        "ms": 500,
+        "hits": 10,
+        "early": 5,
+        "late": 5,
+        "fitted": 0.8958333333333333
+      }
+    ],
+    "official_hits": 105,
+    "post_hoc_full_decoder": {
+      "label": "Scene-specific full-decoder reference, post hoc",
+      "hits": 120,
+      "total": 120,
+      "perfect_films": 24
+    }
+  }
+}

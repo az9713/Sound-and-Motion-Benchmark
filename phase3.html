@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astra timing results · Phase 3 · Sound &amp; Motion</title>
+<title>Astra timing results · Sound &amp; Motion Benchmark v0.1</title>
 <meta name="description" content="GPT-6.3 Astra chose the synchronized take on 105 of 120 tests. Explore all ten offset sizes, the fitted curve and the three practice pairs.">
 <style>
 :root{color-scheme:dark;background:#0b1418;color:#f7efe0;font:16px/1.55 "Segoe UI",sans-serif;--mint:#91e2c9;--gold:#ffcd8c;--line:#33464a}
@@ -45,7 +45,7 @@ code{overflow-wrap:anywhere;color:var(--gold);font-size:14px}details{margin:18px
 @media(max-width:890px){.curve{display:block}.curve table{margin:15px 0}.curve figure{padding:10px}.curve svg text{font-size:19px}}
 @media(max-width:480px){.curve table{font-size:13px}.curve th,.curve td{padding:7px 2px}.curve figure{padding:7px}.curve svg text{font-size:21px}.curve svg{margin-top:8px}}
 </style>
-<header><small>Sound &amp; Motion &nbsp; / &nbsp; Phase 3</small><nav><a href="index.html">Films</a><a href="results.html">Phase 1</a><a href="phase2.html">Phase 2</a><a href="#practice">Practice</a><a href="#protocol">Protocol</a></nav></header>
+<header><small>Sound &amp; Motion Benchmark &nbsp; / &nbsp; v0.1</small><nav><a href="#benchmark">Benchmark</a><a href="index.html">Films</a><a href="results.html">Phase 1</a><a href="phase2.html">Phase 2</a><a href="#practice">Practice</a><a href="#protocol">Protocol</a></nav></header>
 <main>
 <section id="results">
 <h1>Astra chose the synchronized take 105 times out of 120.</h1>
@@ -118,6 +118,15 @@ code{overflow-wrap:anywhere;color:var(--gold);font-size:14px}details{margin:18px
 </details>
 <p><a href="phase3/results.json" download="phase3-results.json">Download aggregate results</a> · <a href="#protocol">Read the protocol</a> · <a href="#practice">Try the practice pairs</a></p>
 </section>
+<section id="benchmark">
+<h2>What counts as a perfect match?</h2>
+<p class="lede">Take two picture tracks and two soundtracks. Pair each picture with each sound. Switching either one reverses the correct answer. Can the system get all four right?</p>
+<div class="metrics"><div><b>17</b>Groups with 4/4</div><div><b>11</b>Groups with 3/4</div><div><b>2</b>Groups with 2/4</div><div><b>0</b>Groups below 2/4</div></div>
+<p>Across 30 schedules, GPT-6.3 Astra got <strong>17/30 groups entirely right (56.7%)</strong>. We defined this stricter measure after seeing the data. At 50 ms only one of the three groups was perfect. The original score counts individual choices, giving 17 × 4 + 11 × 3 + 2 × 2 = 105 correct.</p>
+<p>A deterministic rule giving identical answers to identical single streams earns exactly 60/120. A detector written after the study tracked red pixels and located the loudest audio sample in each take. It got 120/120 with direct access to the decoded streams. That comparison shows how much this particular scene rewards precise measurement.</p>
+<p><strong>Sound &amp; Motion Benchmark v0.1</strong> covers this timing task. The earlier films remain separate diagnostics. The public kit lets you recompute the scores offline while the original test films and answer keys stay private.</p>
+<p><a href="https://github.com/az9713/Sound-and-Motion-Benchmark/releases/tag/v0.1">Get the verification kit</a> · <a href="https://github.com/az9713/Sound-and-Motion-Benchmark/blob/v0.1/benchmark/BENCHMARK.md">Read the specification</a> · <a href="benchmark/scorecard.json" download>Download the scorecard</a></p>
+</section>
 <h2 id="practice">Which click is on time?</h2>
 <p class="lede">Watch the red ball strike the gold stop. You’ll see the collision twice, first in A and then in B. Only one click lands at the instant the ball reverses.</p>
 <section>
@@ -142,7 +151,7 @@ code{overflow-wrap:anywhere;color:var(--gold);font-size:14px}details{margin:18px
 <details id="pilot" open><summary>Why the original run stopped</summary>
 <p>The first two Astra requests returned all ten choices. The third reached its 6,000-token output limit during a tool call, after 71 media reads. It returned no choices. The receiver stopped under the published rule. We preserved all three responses and made no automatic retries. We cannot estimate a threshold from this incomplete run.</p>
 <p>The three requests used 5,136, 4,085 and 6,000 output tokens and made 61, 51 and 71 media reads respectively. None of those three requests contributed to the replacement results.</p></details>
-<p><strong>Replacement run completed.</strong> We set aside all three pilot submissions before grading. The <a href="https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding/blob/main/phase3/REPLACEMENT.md">amended protocol</a> uses 24 fresh films with the same model, prompt and scoring rule. We applied a 24,000-token output limit to every replacement request.</p>
+<p><strong>Replacement run completed.</strong> We set aside all three pilot submissions before grading. The <a href="https://github.com/az9713/Sound-and-Motion-Benchmark/blob/main/phase3/REPLACEMENT.md">amended protocol</a> uses 24 fresh films with the same model, prompt and scoring rule. We applied a 24,000-token output limit to every replacement request.</p>
 <details><summary>Replacement batch commitment</summary><p>SHA-256 of the new private record, covering the salted key digest, packet, protocol and scripts.</p><code>0bcade8c01bf30817f24cb1dac00580ee4623a6503acce0ffb5273dc9e7019ac</code></details>
 <p>In <a href="phase2.html#replay">Phase 2</a>, Astra missed clicks that came 380 ms early in the cradle and the press. It also spotted a genuinely missing metronome tick. This experiment isolates timing with one motion, one click and two choices.</p>
 <div class="metrics"><div><b>50–500 ms</b>10 offset sizes</div><div><b>120</b>paired choices</div><div><b>24</b>separate requests</div><div><b>6</b>matched blocks</div></div>
@@ -153,7 +162,7 @@ code{overflow-wrap:anywhere;color:var(--gold);font-size:14px}details{margin:18px
 <p>We decoded 28,800 frames and measured 240 sound attacks. For each take we checked the frame of maximum horizontal travel and the first sample above the defined amplitude threshold. We verified the answers, directions, exact stream matches and balance. The 60 fps video and 48 kHz audio put every offset on an exact frame and sample boundary.</p>
 <p>The original pilot SHA-256 commitment below covers the private record containing the salted key digest, test packet digest, protocol and script digests. It fixes the design before collection. It cannot authenticate future API responses.</p>
 <code>4aa2847b29c214b5b17737f74eb53af67bd3685ba42f0061723e3759a8cff417</code></details>
-<p><a href="https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding/blob/main/phase3/PROTOCOL.md">Full protocol and scoring rules</a> · <a href="https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding/tree/main/phase3/lab">Experiment code</a></p>
+<p><a href="https://github.com/az9713/Sound-and-Motion-Benchmark/blob/main/phase3/PROTOCOL.md">Full protocol and scoring rules</a> · <a href="https://github.com/az9713/Sound-and-Motion-Benchmark/tree/main/phase3/lab">Experiment code</a></p>
 </section></main>
 <footer>Independent experiment · December 2026 · <a href="method.html">Method and credits</a></footer>
 <script>

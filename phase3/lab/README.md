@@ -1,6 +1,6 @@
 # Reproduce the Phase 3 design
 
-[Try three public pairs](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html) or read the [analysis plan](../PROTOCOL.md). These scripts create a new randomized schedule. The published experiment's films and responses are private. The original run stopped when submission three reached the output limit. The [replacement run](../REPLACEMENT.md) completed with 105/120 correct. The receiver in this folder uses the replacement limit of 24,000 output tokens. Its example CLI sends requests sequentially. The recorded run used up to four concurrent requests with local spend checks. See the [pilot record](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html#pilot).
+[Try three public pairs](https://az9713.github.io/Sound-and-Motion-Benchmark/phase3.html) or read the [analysis plan](../PROTOCOL.md). These scripts create a new randomized schedule. The published experiment's films and responses are private. The original run stopped when submission three reached the output limit. The [replacement run](../REPLACEMENT.md) completed with 105/120 correct. The receiver in this folder uses the replacement limit of 24,000 output tokens. Its example CLI sends requests sequentially. The recorded run used up to four concurrent requests with local spend checks. See the [pilot record](https://az9713.github.io/Sound-and-Motion-Benchmark/phase3.html#pilot).
 
 ## Generate and verify offline
 
