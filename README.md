@@ -12,7 +12,9 @@ This independent lab explores the [native audio and video capabilities described
 
 [**Play three practice pairs**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html) · [Read the protocol](phase3/PROTOCOL.md) · [Generate a fresh timing experiment](phase3/lab/README.md)
 
-**Protocol published before testing. Model results pending.** Watch a red ball hit a gold stop. Each pair has one synchronized click and one early or late click. Which take is on time?
+**Original pilot incomplete.** Two requests returned ten choices. Request three reached the 6,000-token limit without a final answer. [See the interruption record](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html#pilot). The pilot provides no threshold estimate.
+
+Watch a red ball hit a gold stop. Each pair has one synchronized click and one early or late click. Which take is on time?
 
 The private test contains 120 choices across 24 requests, from 50 to 500 ms in 50 ms steps. Each picture sequence appears with two soundtracks that reverse every correct answer. Each soundtrack also appears with two pictures that reverse every answer. We will report the raw scores and the first 75% crossing on a fitted, nondecreasing curve. The six matched blocks share media. The public examples are separate from the scored run.
 

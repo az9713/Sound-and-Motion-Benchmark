@@ -1,6 +1,6 @@
 # Reproduce the Phase 3 design
 
-[Try three public pairs](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html) or read the [analysis plan](../PROTOCOL.md). These scripts create a new randomized schedule. The published experiment's films and responses are private. Its live results are pending.
+[Try three public pairs](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html) or read the [analysis plan](../PROTOCOL.md). These scripts create a new randomized schedule. The published experiment's films and responses are private. The original run stopped when submission three reached the output limit. See the [pilot record](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html#pilot).
 
 ## Generate and verify offline
 

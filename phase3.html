@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Which click is on time? · Phase 3 · Sound &amp; Motion</title>
-<meta name="description" content="Listen for the click as the ball hits the stop. Try three practice pairs and inspect the timing. Read the Phase 3 protocol before the model run.">
+<meta name="description" content="Listen for the click as the ball hits the stop. Try three practice pairs and inspect the timing. See the Phase 3 protocol and the interrupted pilot.">
 <style>
 :root{color-scheme:dark;background:#0b1418;color:#f7efe0;font:16px/1.55 "Segoe UI",sans-serif;--mint:#91e2c9;--gold:#ffcd8c;--line:#33464a}
 *{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:24px clamp(16px,4vw,54px) 64px}
@@ -49,7 +49,10 @@ code{overflow-wrap:anywhere;color:var(--gold);font-size:14px}details{margin:18px
 </section>
 <section id="protocol">
 <h2>How small a delay can Astra detect?</h2>
-<small>Protocol published before testing · Model results pending</small>
+<small>Protocol published before testing · Pilot incomplete</small>
+<details id="pilot" open><summary>Why the original run stopped</summary>
+<p>The first two Astra requests returned all ten choices. The third reached its 6,000-token output limit during a tool call, after 71 media reads. It returned no choices. The receiver stopped under the published rule. We preserved all three responses and made no automatic retries. We cannot estimate a threshold from this incomplete run.</p>
+<p>The three requests used 5,136, 4,085 and 6,000 output tokens and made 61, 51 and 71 media reads respectively. The incomplete request is excluded from accuracy calculations. It counts as an attempted submission.</p></details>
 <p>In <a href="phase2.html#replay">Phase 2</a>, Astra missed clicks that came 380 ms early in the cradle and the press. It also spotted a genuinely missing metronome tick. This experiment isolates timing with one motion, one click and two choices.</p>
 <div class="metrics"><div><b>50–500 ms</b>10 offset sizes</div><div><b>120</b>paired choices</div><div><b>24</b>separate requests</div><div><b>6</b>matched blocks</div></div>
 <p><strong>How the controls work.</strong> Each block combines two picture tracks and two soundtracks in all four possible ways. A given picture sequence has opposite correct answers with its two soundtracks. The same holds for each soundtrack. Always choosing A or always choosing B earns exactly 50%.</p>
