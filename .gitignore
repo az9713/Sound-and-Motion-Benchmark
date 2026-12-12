@@ -1,0 +1,25 @@
+# Only public challenge media belong in show/ and silent/.
+runs/
+vault/
+station/
+cache/
+source/
+node_modules/
+__pycache__/
+*.py[cod]
+*.zip
+*.log
+*.key
+*.pem
+*.env*
+*.local
+*.sqlite*
+**/key.json
+**/predictions.json
+**/receipt-*/
+**/transfer/
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D scene viewer · Sound &amp; Motion</title>
+<style>
+:root{color-scheme:dark;background:#0e1315;color:#f5f2e9;font:16px/1.5 "Segoe UI",sans-serif}body{max-width:1050px;margin:auto;padding:24px}a{color:#ffc679;text-underline-offset:5px}
+h1{font:normal clamp(34px,5vw,58px) Georgia;letter-spacing:-.035em;margin:22px 0 12px}p{color:#b6c3c2}canvas,video{border-radius:8px;display:block;width:100%;background:#060909;aspect-ratio:16/9}video.live{display:none}button,select{font:inherit;border:1px solid #475456;border-radius:6px;background:#1c282a;padding:8px 13px;max-width:100%}button,a,select,input{cursor:pointer}nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:14px 0}input{accent-color:#ffc679;flex:1;min-width:95px}small{color:#ffc679;font:13px Consolas,monospace}#mode{color:#89d9be}#play{background:#ffc679;color:#101519;min-width:83px}#stage{position:relative}canvas{pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/geometries/RoundedBoxGeometry.js":"./vendor/RoundedBoxGeometry.js","three/addons/environments/RoomEnvironment.js":"./vendor/RoomEnvironment.js"}}</script>
+<body>
+<main>
+<a href="../index.html">← Sound &amp; Motion</a>
+<h1>Inside the 3D scenes</h1>
+<p>Scrub a scene to inspect the exact pose at each sound. The picture is rendered from the animation code when WebGL is available. The soundtrack comes from the public film.</p>
+<nav><select id="scene" aria-label="Choose scene"></select><small id="mode">Loading scene…</small><a id="test" href="../index.html">Score this film</a></nav>
+<div id="stage"><video id="sound" playsinline preload="auto"></video></div>
+<nav><button id="play">Play</button><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Time in seconds"><small id="time"></small><select id="speed" aria-label="Speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></nav>
+<p>For a useful check, mute your device and follow a container through the shuffle. Replay with sound and see whether you can name its contents. The two field-recording experiments are in the <a href="../index.html#film-6">film player</a>.</p>
+</main>
+<script src="../show/data.js"></script>
+<script type="module">
+const capture=location.search==='?capture=1',el=id=>document.getElementById(id);
+if(capture){document.querySelector('main').hidden=true;await import('./scenes.js')}
+else{
+ const audio=el('sound'), select=el('scene'), seek=el('seek'), choices=films.filter(f=>![6,8].includes(f.id));
+ choices.forEach((f,i)=>select.add(new Option(f.title,i)));
+ let c,live=false,last=-1;
+ function draw(){
+   const t=Math.min(audio.currentTime,c.duration-1/30);
+   if(live&&Math.floor(t*30)!==last){window.frame(t,false);last=Math.floor(t*30)}
+   seek.value=t;el('time').textContent=t.toFixed(2)+' / '+c.duration+' s'
+ }
+ function load(){
+   audio.pause();c=choices[+select.value];seek.max=c.duration;last=-1;
+   el('test').href='../index.html#film-'+c.id;
+   audio.poster='../show/'+c.file.replace('.mp4','.jpg');audio.src='../show/'+c.file;
+   audio.defaultPlaybackRate=audio.playbackRate=+el('speed').value;
+   if(live)window.loadCase(c);
+   draw()
+ }
+ function loop(){draw();if(!audio.paused)requestAnimationFrame(loop)}
+ el('play').onclick=()=>audio.paused?audio.play():audio.pause();
+ audio.onplay=()=>{el('play').textContent='Pause';loop()};
+ audio.onpause=()=>{el('play').textContent='Play';draw()};
+ audio.onseeked=draw;seek.oninput=()=>{audio.currentTime=Number(seek.value);draw()};
+ el('speed').onchange=()=>audio.playbackRate=+el('speed').value;
+ select.onchange=load;
+ try{
+  if(location.protocol==='file:')throw Error('Local playback');
+  await import('./scenes.js');
+  el('stage').appendChild(document.querySelector('canvas'));live=true;
+  audio.classList.add('live');el('mode').textContent='LIVE WEBGL'
+ }catch{el('mode').textContent='PRERENDERED VIDEO'}
+ load()
+}
+</script></body></html>

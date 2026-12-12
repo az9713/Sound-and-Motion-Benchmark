@@ -1,0 +1,36 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+Path('cache').mkdir(exist_ok=True)
+with sync_playwright() as w:
+    b=w.chromium.launch(channel='chrome',headless=True)
+    p=b.new_page(viewport={'width':1380,'height':910})
+    errors=[];p.on('pageerror',lambda e: errors.append(str(e)))
+    p.goto(Path('index.html').resolve().as_uri())
+    p.wait_for_selector('.track',timeout=6000)
+    p.screenshot(path='cache/home.jpg')
+    p.set_default_timeout(7000)
+    for j in range(8):
+        p.locator('.track').nth(j).click()
+        p.wait_for_function('document.querySelector("video").readyState>=1')
+        p.locator('#rate').select_option('.5')
+        p.locator('#ahead').click()
+        p.wait_for_function('document.querySelector("video").currentTime>0')
+        p.locator('.item select').first.select_option('unknown')
+        p.locator('#grade').click()
+        assert p.locator('#status').inner_text().startswith('0 /')
+        if p.locator('#reference').is_visible():
+            p.locator('#reference').click()
+            p.wait_for_function('document.querySelector("video").currentTime>.06')
+        p.locator('#clear').click()
+        assert not p.locator('.item select').first.is_disabled()
+        print('Player',j+1,'ok')
+    with p.expect_download() as d:p.locator('#export').click()
+    assert d.value.suggested_filename.endswith('.json')
+    p.set_viewport_size({'width':390,'height':840});p.reload()
+    p.wait_for_selector('.track');p.evaluate('window.scrollTo(0,0)')
+    p.screenshot(path='cache/mobile.jpg')
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    p.locator('header a').last.click()
+    assert 'protocol' in p.locator('body').inner_text().lower()
+    assert not errors,errors
+    b.close()
