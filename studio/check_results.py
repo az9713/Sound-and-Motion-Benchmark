@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.set_default_timeout(15000)
     page.goto(base + 'index.html', wait_until='domcontentloaded')
-    page.locator('.result-link').click()
+    page.locator('.result-link[href="results.html"]').click()
     page.wait_for_selector('#films button')
     page.wait_for_function("document.querySelector('video').readyState > 0")
     assert abs(page.locator('video').evaluate('v=>v.duration') - 4) < .03

@@ -2,13 +2,34 @@
 
 **Can you tell which container holds the coins after six swaps?** The sound tells you what is inside. The motion tells you where it went. Try it yourself, then give GPT-6.3 Astra the same film.
 
-[**Phase 1 results · 49/50**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html) · [Play the shell game](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2) · [Run all eight automatically](#run-all-eight-tests-automatically) · [All eight experiments](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) · [3D scene viewer](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/studio/render.html) · [Silent cinema](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/silent-cinema.html) · [Method and credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html)
+[**Phase 2 · Compare three conditions**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html) · [**Phase 1 · Original 49/50**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html) · [Play the shell game](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2) · [Run all eight automatically](#run-all-eight-tests-automatically) · [All eight experiments](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) · [3D scene viewer](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/studio/render.html) · [Silent cinema](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/silent-cinema.html) · [Method and credits](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/method.html)
 
 [![Three identical brass-trimmed containers crossing paths on a teal table](show/02.jpg)](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/index.html#film-2)
 
 This independent lab explores the [native audio and video capabilities described by OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/). Eight films ask for **50 scored observations**. Six use original 3D animation and synthesized sounds. Two use real field recordings.
 
+## Phase 2 results
+
+**Sound added 12 correct answers on the same 50 questions.** We sent eight fresh variants in three conditions, with one separate request per film and condition. These are the scores against the original key.
+
+| Input | Correct | Accuracy | Mean across films | Perfect films |
+| --- | ---: | ---: | ---: | ---: |
+| Picture and sound | 43/50 | 86% | 89.65% | 4/8 |
+| Sound over black frames | 30/50 | 60% | 46.00% | 0/8 |
+| Picture with silent audio | 31/50 | 62% | 65.55% | 2/8 |
+
+[**Replay three timing tests**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html#replay) · [Compare the 150 answers and explanations](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html#answers) · [Public data](phase2/data.js)
+
+Adding sound yielded 15 gains and 3 losses. Adding picture yielded 18 gains and 5 losses. Seven answers were correct only with both channels, including three linked jigsaw matches. On three other items the full film yielded a wrong answer while both controls were right. Astra explicitly guessed all three contents correctly in the muted shell game. All four original takes in film 8 happened to occupy position B.
+
+**Astra caught a mistake in our key.** The metronome turned five times and ticked four times. The full-film answer correctly flagged the silent turn at 35.8 s. Changing only this label after the run would yield **44/50, 29/50 and 31/50** respectively. We preserved the original scores. Astra again missed the 380 ms lead in Newton’s cradle after we restored the fourth sound.
+
+We verified the original eight logs after a server error on submission 9 and resumed the remaining 16. There were 77, 21 and 15 media reads respectively. Inspection effort varied and the controls required guesses. Questions within films are linked. These results describe one batch. The automatic eight-film instructions below reproduce the Phase 1 procedure, which allowed abstention.
+
 ## Phase 1 results
+
+**Correction.** The same missing metronome tick affected Phase 1. Astra agreed with the faulty key. Correcting only this item would change the score to **48/50**. [Read the correction](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/results.html#correction).
+
 
 **GPT-6.3 Astra matched 49 of 50 labels (98%) in one sealed batch.** It got seven films entirely right. Giving each film equal weight yields 98.75%. The model received audio and frames on all eight requests. Its 38 video reads included 21 combined, 16 audio-only and one frames-only read.
 

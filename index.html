@@ -7,9 +7,12 @@
 @media(max-width:580px){.brand{font-size:10px;gap:7px}header a{font-size:12px}.intro{padding:20px 0}.track{font-size:14px}#list{display:block}.bar a{display:none}.bar{padding:6px 4px}.bar button,.bar select{padding:5px 7px}.topic p{font-size:15px}.line{flex-wrap:wrap}.wave{display:none}.item{gap:7px}.item select{font-size:14px}.intro p{font-size:14px}.layout{gap:0}}
 </style><link rel="stylesheet" href="guide.css">
 <main>
-<header><div class="mono brand"><div class="wave" aria-hidden="true"></div>ASTRA 6.3 &nbsp; / &nbsp; PERCEPTION LAB</div><div><a href="results.html">Results</a><a href="#series">Films</a><a href="method.html">Method &amp; credits</a></div></header>
+<header><div class="mono brand"><div class="wave" aria-hidden="true"></div>ASTRA 6.3 &nbsp; / &nbsp; PERCEPTION LAB</div><div><a href="phase2.html">Phase 2</a><a href="#series">Films</a><a href="method.html">Method &amp; credits</a></div></header>
 <div class="intro"><h1>Sound <i>&amp;</i> Motion</h1><p>Can you hear what moved? Try a film yourself, then give GPT-6.3 Astra the same clip and compare answers.</p></div>
-<a class="result-link" href="results.html"><span><b>Phase 1 · 49/50</b> Hear the early clicks Astra missed and see where our test went wrong.</span><strong>Read the report →</strong></a>
+<div class="reports">
+<a class="result-link" href="results.html"><span><b>Phase 1 · 49/50 on the original key</b> Replay the early clicks and review the metronome correction.</span><strong>First results →</strong></a>
+<a class="result-link" href="phase2.html"><span><b>Phase 2 · What did sound add?</b> 86% with both channels, 60% with audio and 62% with video.</span><strong>Compare all 150 answers →</strong></a>
+</div>
 <div class="layout">
 <section><video controls playsinline preload="metadata" id="film" aria-label="Selected challenge"></video>
 <div class="bar"><button id="back" title="Back one frame">−1 frame</button><button id="ahead">+1 frame</button><select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><small id="stamp"></small><button id="reference" hidden>Play reference</button><a id="download" download>Save MP4</a></div>

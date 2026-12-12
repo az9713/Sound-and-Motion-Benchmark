@@ -20,3 +20,5 @@ td.hit{color:var(--green)}td.miss{color:var(--gold)}
 @media(max-width:650px){header{flex-wrap:wrap}header div:last-child{display:flex;justify-content:space-between;flex:1;min-width:225px}header div:last-child a{margin:0;font-size:14px}.result-link b{display:block}.result-link{font-size:14px;padding:12px 14px;margin-bottom:15px}}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:750px){.intro p{max-width:none}.intro{padding:19px 0}#try{padding:13px}.buttons>*{flex:auto;text-align:center}footer nav{margin-top:10px}.bar a{display:none}}
+
+.reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:10px;margin-bottom:20px}.reports .result-link{margin:0}.reports .result-link b{display:block}

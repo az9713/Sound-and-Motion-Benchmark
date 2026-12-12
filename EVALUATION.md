@@ -11,6 +11,8 @@
 
 **Only step 4 submits films to the API.** Preparing a batch downloads dependencies and source recordings. No evaluation credentials are needed for those downloads. Use PowerShell 7.1 or later on Windows for the examples. Stop if a command fails.
 
+The commands here cover the eight-film Phase 1 design. [Phase 2](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html) was a separately sealed 24-request comparison with forced guesses and verified channel masking. Its [replay and correction](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase2.html#replay) document a missing metronome tick that affects both phases. Public results preserve the original scores.
+
 ## 1. Prepare a private checkout
 
 Use a dedicated checkout that you never serve as a website or open as the judging model’s workspace. Start in the repository root. Rendering uses Python 3.13, Google Chrome, FFmpeg and FFprobe on PATH, and the Windows Consolas Bold and Georgia fonts. FFmpeg needs drawtext, AAC and libx264. The renderer includes Three.js 0.180.0 and its required addons.
