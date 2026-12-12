@@ -8,6 +8,14 @@
 
 This independent lab explores the [native audio and video capabilities described by OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/). Eight films ask for **50 scored observations**. Six use original 3D animation and synthesized sounds. Two use real field recordings.
 
+## Phase 3 timing challenge
+
+[**Play three practice pairs**](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/phase3.html) · [Read the protocol](phase3/PROTOCOL.md) · [Generate a fresh timing experiment](phase3/lab/README.md)
+
+**Protocol published before testing. Model results pending.** Watch a red ball hit a gold stop. Each pair has one synchronized click and one early or late click. Which take is on time?
+
+The private test contains 120 choices across 24 requests, from 50 to 500 ms in 50 ms steps. Each picture sequence appears with two soundtracks that reverse every correct answer. Each soundtrack also appears with two pictures that reverse every answer. We will report the raw scores and the first 75% crossing on a fitted, nondecreasing curve. The six matched blocks share media. The public examples are separate from the scored run.
+
 ## Phase 2 results
 
 **Sound added 12 correct answers on the same 50 questions.** We sent eight fresh variants in three conditions, with one separate request per film and condition. These are the scores against the original key.

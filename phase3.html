@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which click is on time? · Phase 3 · Sound &amp; Motion</title>
+<meta name="description" content="Listen for the click as the ball hits the stop. Try three practice pairs and inspect the timing. Read the Phase 3 protocol before the model run.">
+<style>
+:root{color-scheme:dark;background:#0b1418;color:#f7efe0;font:16px/1.55 "Segoe UI",sans-serif;--mint:#91e2c9;--gold:#ffcd8c;--line:#33464a}
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:24px clamp(16px,4vw,54px) 64px}
+a{color:var(--mint);text-underline-offset:4px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{font-size:14px;gap:20px}header,section{border-bottom:1px solid var(--line);padding-bottom:20px}
+small,.mono{font:600 13px/1.45 Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+h1,h2{font:normal clamp(44px,6vw,76px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:36px 0 14px}h2{font-size:clamp(30px,4vw,44px)}
+p{color:#bacacf;max-width:82ch;margin:10px 0 20px}.lede{font-size:19px;max-width:68ch}strong{color:#fff3df}
+.stage{display:grid;grid-template-columns:1.85fr 1fr;gap:20px;margin:26px 0 10px;align-items:start}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#162a30;box-shadow:0 0 0 1px var(--line)}
+.controls{margin-top:14px;justify-content:flex-start}
+button,select{font:inherit;background:#182c31;color:#f3eee2;border:1px solid #496267;border-radius:7px;padding:9px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true],.primary{background:var(--mint);color:#0a1816;border-color:var(--mint)}button:disabled{opacity:.55;cursor:default}
+.panel{border:1px solid var(--line);padding:20px;border-radius:10px;background:#112024}
+.panel p{margin:8px 0;font-size:15px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.choices button{font-size:19px}.feedback{min-height:96px;border-top:1px solid var(--line);padding:12px 0}
+#message{color:var(--gold)}#clock{font:14px Consolas,monospace;color:var(--mint);margin-left:auto}
+#plot{margin:18px 0;color:#bacacf;font-size:14px}.track{position:relative;height:24px;background:#223b40;border-radius:4px;margin:5px 0 14px}
+.mark{position:absolute;width:3px;height:12px;top:0;background:var(--mint)}.sound{top:12px;background:var(--gold)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:24px 0}.metrics b{display:block;font:36px Georgia,serif;color:var(--mint)}
+.metrics div{font-size:14px;color:#bacacf;border-top:1px solid var(--line);padding-top:13px}
+code{overflow-wrap:anywhere;color:var(--gold);font-size:14px}details{margin:18px 0}summary{cursor:pointer}footer{margin:22px 0;font-size:14px}
+@media(max-width:840px){.stage{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.feedback{min-height:0}.controls{gap:6px}.controls button,.controls select{padding:9px;font-size:14px}#clock{margin-left:0}nav{gap:14px}}
+</style>
+<header><small>Sound &amp; Motion &nbsp; / &nbsp; Phase 3</small><nav><a href="index.html">Films</a><a href="results.html">Phase 1</a><a href="phase2.html">Phase 2</a><a href="#protocol">Protocol</a></nav></header>
+<main>
+<h1>Which click is on time?</h1>
+<p class="lede">Watch the red ball strike the gold stop. You’ll see the collision twice, first in A and then in B. Only one click lands at the instant the ball reverses.</p>
+<section>
+<div class="stage">
+<div>
+<video id="movie" src="phase3/example.mp4" poster="phase3/poster.jpg" preload="metadata" playsinline aria-label="Practice pairs of a red ball striking a gold stop"></video>
+<div class="row controls"><button class="primary" id="play">Play pair</button><button id="pause">Pause</button><select id="rate" aria-label="Replay speed"><option value="1">1× speed</option><option value=".5">½× speed</option><option value=".25">¼× speed</option></select><output id="clock">A · 0.00 s</output></div>
+<p>Turn on sound. Try normal speed first. Device latency and slow playback can affect what you hear.</p>
+</div>
+<div class="panel"><div class="row"><small id="pair">Practice 1 / 3</small><span id="score">0 correct</span></div>
+<p>Choose the synchronized take.</p>
+<div class="choices"><button id="chooseA">A</button><button id="chooseB">B</button></div>
+<div class="feedback" aria-live="polite"><strong id="message">Listen for the reversal</strong><p id="why">Choose A or B to reveal the timing of both takes.</p></div>
+<div id="plot" hidden></div>
+<div class="row"><button id="next" disabled>Next pair →</button><button id="reset">Reset</button></div>
+</div></div>
+<p><strong>Practice only.</strong> These three pairs are separate from the private test. Scoring stays in your browser. No model calls or credentials are involved. <a href="phase3/example.mp4" download>Download practice film</a></p>
+</section>
+<section id="protocol">
+<h2>How small a delay can Astra detect?</h2>
+<small>Protocol published before testing · Model results pending</small>
+<p>In <a href="phase2.html#replay">Phase 2</a>, Astra missed clicks that came 380 ms early in the cradle and the press. It also spotted a genuinely missing metronome tick. This experiment isolates timing with one motion, one click and two choices.</p>
+<div class="metrics"><div><b>50–500 ms</b>10 offset sizes</div><div><b>120</b>paired choices</div><div><b>24</b>separate requests</div><div><b>6</b>matched blocks</div></div>
+<p><strong>How the controls work.</strong> Each block combines two picture tracks and two soundtracks in all four possible ways. A given picture sequence has opposite correct answers with its two soundtracks. The same holds for each soundtrack. Always choosing A or always choosing B earns exactly 50%.</p>
+<p><strong>What counts as a threshold.</strong> At each offset, six distractors come early and six come late. We’ll show the raw hits out of 12 and fit a nondecreasing accuracy curve. The first crossing of 75% gives a range between adjacent tested offsets. We’ll report if the crossing is below the grid or never reached.</p>
+<p>Results will describe this ball-and-click task with the model’s chosen media reads. Several decisions share a film, and tracks repeat across films. The bracket is a descriptive estimate. It carries no claim of statistical independence or a general limit on perception.</p>
+<details><summary>How we checked the test before the run</summary>
+<p>We decoded 28,800 frames and measured 240 sound attacks. For each take we checked the frame of maximum horizontal travel and the first sample above the defined amplitude threshold. We verified the answers, directions, exact stream matches and balance. The 60 fps video and 48 kHz audio put every offset on an exact frame and sample boundary.</p>
+<p>The SHA-256 commitment below covers the private record containing the salted key digest, test packet digest, protocol and script digests. It fixes the design before collection. It cannot authenticate future API responses.</p>
+<code>4aa2847b29c214b5b17737f74eb53af67bd3685ba42f0061723e3759a8cff417</code></details>
+<p><a href="https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding/blob/main/phase3/PROTOCOL.md">Full protocol and scoring rules</a> · <a href="https://github.com/az9713/GPT-6.3-Astra-video-audio-understanding/tree/main/phase3/lab">Experiment code</a></p>
+</section></main>
+<footer>Independent experiment · December 2026 · <a href="method.html">Method and credits</a></footer>
+<script src="phase3/demo.js"></script></html>

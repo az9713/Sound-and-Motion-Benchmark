@@ -23,3 +23,9 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Phase 3 generated material
+batch/
+progress/
+**/record.json
+**/scores.json
