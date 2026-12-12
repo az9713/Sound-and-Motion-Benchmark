@@ -1,6 +1,6 @@
 # Building and evaluating Sound & Motion
 
-[Play the public edition](https://az9713.github.io/astra-6.3-audio-video-undestanding/) for a quick comparison. Its keys are public. Make new variants for any independent run.
+[Play the public edition](https://az9713.github.io/GPT-6.3-Astra-video-audio-understanding/) for a quick comparison. Its keys are public. Make new variants for any independent run.
 
 ## Setup
 
